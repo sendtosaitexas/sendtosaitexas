@@ -1,0 +1,11 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "FUNCTIONS_WORKER_PROCESS_COUNT": "1",
+    "FUNCTIONS_EXTENSION_VERSION": "~4",
+    "AZURE_SQL_CONNECTION_STRING": "Server=tcp:your-server.database.windows.net,1433;Database=your-database;User ID=your-username;Password=your-password;Encrypt=true;TrustServerCertificate=false;Connection Timeout=30;",
+    "STORED_PROCEDURE_NAME": "sp_TranslateLOINCToCPT"
+  }
+}
