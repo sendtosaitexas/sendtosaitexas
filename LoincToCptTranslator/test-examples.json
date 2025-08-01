@@ -1,0 +1,56 @@
+{
+  "translation_requests": [
+    {
+      "example_1": {
+        "description": "Basic translation request for Hemoglobin",
+        "request": {
+          "loincCode": "718-7",
+          "includeDetails": false,
+          "includeAlternatives": false,
+          "minConfidenceScore": 0.5
+        }
+      },
+      "example_2": {
+        "description": "Detailed translation with alternatives for Hemoglobin",
+        "request": {
+          "loincCode": "718-7",
+          "includeDetails": true,
+          "includeAlternatives": true,
+          "minConfidenceScore": 0.8
+        }
+      },
+      "example_3": {
+        "description": "Translation request for Cholesterol",
+        "request": {
+          "loincCode": "2093-3",
+          "includeDetails": true,
+          "includeAlternatives": true,
+          "minConfidenceScore": 0.6
+        }
+      },
+      "example_4": {
+        "description": "High confidence translation for Hematocrit",
+        "request": {
+          "loincCode": "4544-3",
+          "includeDetails": true,
+          "includeAlternatives": false,
+          "minConfidenceScore": 0.9
+        }
+      }
+    }
+  ],
+  "sample_urls": {
+    "health_check": "GET http://localhost:7071/api/health",
+    "get_loinc_details": "GET http://localhost:7071/api/loinc/718-7",
+    "get_cpt_details": "GET http://localhost:7071/api/cpt/85027",
+    "translate_get": "GET http://localhost:7071/api/translate?loincCode=718-7&includeDetails=true",
+    "translate_post": "POST http://localhost:7071/api/translate"
+  },
+  "curl_examples": {
+    "health_check": "curl -X GET \"http://localhost:7071/api/health\"",
+    "get_loinc": "curl -X GET \"http://localhost:7071/api/loinc/718-7\"",
+    "get_cpt": "curl -X GET \"http://localhost:7071/api/cpt/85027\"",
+    "translate_get": "curl -X GET \"http://localhost:7071/api/translate?loincCode=718-7&includeDetails=true&includeAlternatives=true\"",
+    "translate_post": "curl -X POST \"http://localhost:7071/api/translate\" -H \"Content-Type: application/json\" -d '{\"loincCode\": \"718-7\", \"includeDetails\": true, \"includeAlternatives\": true, \"minConfidenceScore\": 0.8}'"
+  }
+}
