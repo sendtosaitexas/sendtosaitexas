@@ -1,0 +1,298 @@
+{
+  "status": "success",
+  "fhir_bundle": {
+    "resourceType": "Bundle",
+    "id": "12345678-1234-1234-1234-123456789012",
+    "meta": {
+      "versionId": "1",
+      "lastUpdated": "2024-12-01T12:00:00Z",
+      "profile": [
+        "http://hl7.org/fhir/StructureDefinition/Bundle"
+      ]
+    },
+    "identifier": {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:test_claim_001"
+    },
+    "type": "collection",
+    "timestamp": "2024-12-01T12:00:00Z",
+    "entry": [
+      {
+        "fullUrl": "urn:uuid:org-provider-123",
+        "resource": {
+          "resourceType": "Organization",
+          "id": "org-provider-123",
+          "meta": {
+            "profile": [
+              "http://hl7.org/fhir/StructureDefinition/Organization"
+            ]
+          },
+          "active": true,
+          "type": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                  "code": "prov",
+                  "display": "Healthcare Provider"
+                }
+              ]
+            }
+          ],
+          "name": "PROVIDER",
+          "identifier": [
+            {
+              "use": "official",
+              "type": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                    "code": "PRN",
+                    "display": "Provider number"
+                  }
+                ]
+              },
+              "system": "http://hl7.org/fhir/sid/us-npi",
+              "value": "1234567890"
+            }
+          ],
+          "telecom": [],
+          "address": [
+            {
+              "use": "work",
+              "type": "physical",
+              "line": [
+                "123 MAIN ST"
+              ],
+              "city": "ANYTOWN",
+              "state": "NY",
+              "postalCode": "12345",
+              "country": "US"
+            }
+          ]
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:org-submitter-456",
+        "resource": {
+          "resourceType": "Organization",
+          "id": "org-submitter-456",
+          "meta": {
+            "profile": [
+              "http://hl7.org/fhir/StructureDefinition/Organization"
+            ]
+          },
+          "active": true,
+          "type": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                  "code": "ins",
+                  "display": "Insurance Company"
+                }
+              ]
+            }
+          ],
+          "name": "SUBMITTER NAME",
+          "identifier": [
+            {
+              "use": "official",
+              "system": "urn:oid:2.16.840.1.113883.3.249.1.46",
+              "value": "SUBMITTERID"
+            }
+          ]
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:patient-789",
+        "resource": {
+          "resourceType": "Patient",
+          "id": "patient-789",
+          "meta": {
+            "profile": [
+              "http://hl7.org/fhir/StructureDefinition/Patient"
+            ]
+          },
+          "active": true,
+          "name": [
+            {
+              "use": "official",
+              "family": "DOE",
+              "given": [
+                "JANE",
+                "M"
+              ]
+            }
+          ],
+          "identifier": [
+            {
+              "use": "usual",
+              "type": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                    "code": "MR",
+                    "display": "Medical record number"
+                  }
+                ]
+              },
+              "system": "urn:oid:2.16.840.1.113883.3.249.1.MI",
+              "value": "123456789"
+            }
+          ],
+          "gender": "female",
+          "birthDate": "1980-01-15"
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:coverage-abc",
+        "resource": {
+          "resourceType": "Coverage",
+          "id": "coverage-abc",
+          "meta": {
+            "profile": [
+              "http://hl7.org/fhir/StructureDefinition/Coverage"
+            ]
+          },
+          "status": "active",
+          "beneficiary": {
+            "reference": "Patient/patient-789"
+          },
+          "relationship": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship",
+                "code": "self",
+                "display": "Self"
+              }
+            ]
+          },
+          "subscriberId": "123456789"
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:claim-def",
+        "resource": {
+          "resourceType": "Claim",
+          "id": "claim-def",
+          "meta": {
+            "profile": [
+              "http://hl7.org/fhir/StructureDefinition/Claim"
+            ]
+          },
+          "status": "active",
+          "type": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+                "code": "professional",
+                "display": "Professional"
+              }
+            ]
+          },
+          "use": "claim",
+          "patient": {
+            "reference": "Patient/patient-789"
+          },
+          "created": "2024-12-01T12:00:00Z",
+          "priority": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+                "code": "normal",
+                "display": "Normal"
+              }
+            ]
+          },
+          "identifier": [
+            {
+              "use": "official",
+              "system": "urn:oid:2.16.840.1.113883.3.249.1.1",
+              "value": "CLAIM123"
+            }
+          ],
+          "provider": {
+            "reference": "Organization/org-provider-123"
+          },
+          "insurance": [
+            {
+              "sequence": 1,
+              "focal": true,
+              "coverage": {
+                "reference": "Coverage/coverage-abc"
+              }
+            }
+          ],
+          "total": {
+            "value": 150.0,
+            "currency": "USD"
+          },
+          "billablePeriod": {
+            "start": "2024-12-01",
+            "end": "2024-12-01"
+          },
+          "item": [
+            {
+              "sequence": 1,
+              "category": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/ex-benefitcategory",
+                    "code": "medical",
+                    "display": "Medical Care"
+                  }
+                ]
+              },
+              "productOrService": {
+                "coding": [
+                  {
+                    "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+                    "code": "99213"
+                  }
+                ]
+              },
+              "quantity": {
+                "value": 1.0
+              },
+              "unitPrice": {
+                "value": 75.0,
+                "currency": "USD"
+              }
+            },
+            {
+              "sequence": 2,
+              "category": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/ex-benefitcategory",
+                    "code": "medical",
+                    "display": "Medical Care"
+                  }
+                ]
+              },
+              "productOrService": {
+                "coding": [
+                  {
+                    "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+                    "code": "99214"
+                  }
+                ]
+              },
+              "quantity": {
+                "value": 1.0
+              },
+              "unitPrice": {
+                "value": 75.0,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "total": 5
+  },
+  "transaction_id": "test_claim_001",
+  "processed_at": "2024-12-01T12:00:00Z"
+}
