@@ -1,0 +1,6 @@
+azure-functions==1.18.0
+azure-functions-worker==1.0.15
+fhirclient==4.1.0
+requests==2.31.0
+python-dateutil==2.8.2
+typing-extensions==4.8.0
